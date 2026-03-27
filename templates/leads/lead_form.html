@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — MiniCRM{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}
+                <div class="text-danger small mt-1">{{ form.full_name.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone</label>
+                {{ form.phone }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Source</label>
+                {{ form.source }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Status</label>
+                {{ form.status }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Assigned To</label>
+                {{ form.assigned_to }}
+            </div>
+
+            <div class="col-12">
+                <label class="form-label fw-semibold">Remarks</label>
+                {{ form.remarks }}
+            </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+                {% if lead %}Save Changes{% else %}Add Lead{% endif %}
+            </button>
+            {% if lead %}
+            <a href="{% url 'lead_detail' lead.pk %}" class="btn btn-outline-secondary">Cancel</a>
+            {% else %}
+            <a href="{% url 'lead_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            {% endif %}
+        </div>
+
+    </form>
+</div>
+{% endblock %}

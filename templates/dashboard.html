@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — MiniCRM{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#eff6ff;">
+                <i class="bi bi-people-fill" style="color:#1a56db;"></i>
+            </div>
+            <div>
+                <div class="stat-label">Total Leads</div>
+                <div class="stat-value">{{ stats.total }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#eff6ff;">
+                <i class="bi bi-star-fill" style="color:#1a56db;"></i>
+            </div>
+            <div>
+                <div class="stat-label">New</div>
+                <div class="stat-value">{{ stats.new }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#fefce8;">
+                <i class="bi bi-telephone-fill" style="color:#a16207;"></i>
+            </div>
+            <div>
+                <div class="stat-label">Contacted</div>
+                <div class="stat-value">{{ stats.contacted }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#f0fdf4;">
+                <i class="bi bi-patch-check-fill" style="color:#15803d;"></i>
+            </div>
+            <div>
+                <div class="stat-label">Qualified</div>
+                <div class="stat-value">{{ stats.qualified }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#ecfdf5;">
+                <i class="bi bi-trophy-fill" style="color:#065f46;"></i>
+            </div>
+            <div>
+                <div class="stat-label">Closed</div>
+                <div class="stat-value">{{ stats.closed }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#fef2f2;">
+                <i class="bi bi-x-circle-fill" style="color:#b91c1c;"></i>
+            </div>
+            <div>
+                <div class="stat-label">Lost</div>
+                <div class="stat-value">{{ stats.lost }}</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Recent Leads -->
+<div class="crm-table">
+    <div class="d-flex align-items-center justify-content-between px-3 py-3" style="border-bottom:1px solid var(--border);">
+        <h6 class="mb-0 fw-semibold">Recent Leads</h6>
+        <a href="{% url 'lead_list' %}" class="btn btn-sm btn-outline-secondary">View All</a>
+    </div>
+
+    {% if recent_leads %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Added</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in recent_leads %}
+            <tr>
+                <td>
+                    <span class="fw-semibold">{{ lead.full_name }}</span>
+                    {% if lead.email %}
+                    <div class="text-muted small">{{ lead.email }}</div>
+                    {% endif %}
+                </td>
+                <td>{{ lead.source|default:"—" }}</td>
+                <td>
+                    <span class="badge-status badge-{{ lead.status }}">
+                        {{ lead.get_status_display }}
+                    </span>
+                </td>
+                <td class="text-muted">{{ lead.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        <p>No leads yet. <a href="{% url 'lead_list' %}">Add your first lead.</a></p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
